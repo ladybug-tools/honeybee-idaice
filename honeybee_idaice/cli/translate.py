@@ -156,7 +156,7 @@ def model_to_idm(
             os.makedirs(folder)
         model_to_idm_file(
             model, folder, name=name, project_info=project_info,
-            template_idm=template_idm
+            template_idm=template_idm,
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance
         )
@@ -168,7 +168,7 @@ def model_to_idm(
             out_folder, out_file = os.path.split(output_file.name)
         idm_file = model_to_idm_file(
             model, out_folder, name=out_file, project_info=project_info,
-            template_idm=template_idm
+            template_idm=template_idm,
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance
         )
