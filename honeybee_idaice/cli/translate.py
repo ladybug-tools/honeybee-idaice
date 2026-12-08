@@ -31,6 +31,12 @@ def translate():
     'will be referenced within the IDM.', default=None, show_default=True,
     type=click.Path(exists=True, file_okay=True, dir_okay=False, resolve_path=True))
 @click.option(
+    '--template-idm', '-idm', help='Optional path to an existing IDM file to be used '
+    'as a starting point for translation. When provided, content in the template IDM '
+    'is preserved and matching or new data from the Honeybee model is added or '
+    'replaced without overwriting the template file.', default=None, show_default=True,
+    type=click.Path(exists=True, file_okay=True, dir_okay=False, resolve_path=True))
+@click.option(
     '--wall-thickness', '-t', help='Maximum thickness of the interior walls. This '
     'can include the units of the distance (eg. 1.5ft) or, if no units are provided, '
     'the value will be assumed to be in meters (the native units of IDA-ICE). '
@@ -68,7 +74,7 @@ def translate():
     'of the translation. By default this will be printed out to stdout.',
     type=click.File('w'), default='-', show_default=True)
 def model_to_idm_cli(
-    model_file, project_info, wall_thickness, adjacency_distance,
+    model_file, project_info, template_idm, wall_thickness, adjacency_distance,
     name, folder, output_file
 ):
     """Translate a Honeybee Model file to an IDA-ICE IDM file.
@@ -83,7 +89,8 @@ def model_to_idm_cli(
                 name = name + '.idm'
             output_file = os.path.join(folder, name)
         model_to_idm(
-            model_file, project_info, wall_thickness, adjacency_distance, output_file
+            model_file, project_info, template_idm,
+            wall_thickness, adjacency_distance, output_file
         )
     except Exception as e:
         _logger.exception('Model translation failed.\n{}'.format(e))
@@ -93,7 +100,8 @@ def model_to_idm_cli(
 
 
 def model_to_idm(
-    model_file, project_info=None, wall_thickness='0.4m', adjacency_distance='0.4m',
+    model_file, project_info=None, template_idm=None,
+    wall_thickness='0.4m', adjacency_distance='0.4m',
     output_file=None
 ):
     """Translate a Honeybee Model file to an IDA-ICE IDM file.
@@ -105,6 +113,10 @@ def model_to_idm(
             the location and north_angle written into the IDM. If a weather file
             has been associated with the project_info, a .PRN file will be written
             from the EPW and will be referenced within the IDM.
+        template_idm: Optional path to an existing IDM file to be used as a starting
+            point for translation. When provided, content in the template IDM is
+            preserved and matching or new data from the Honeybee model is added or
+            replaced without overwriting the template file. (Default: None).
         wall_thickness: Maximum thickness of the interior walls. This can include
             the units of the distance (eg. 1.5ft) or, if no units are provided,
             the value will be assumed to be in meters (the native units of IDA-ICE).
@@ -144,6 +156,7 @@ def model_to_idm(
             os.makedirs(folder)
         model_to_idm_file(
             model, folder, name=name, project_info=project_info,
+            template_idm=template_idm
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance
         )
@@ -155,6 +168,7 @@ def model_to_idm(
             out_folder, out_file = os.path.split(output_file.name)
         idm_file = model_to_idm_file(
             model, out_folder, name=out_file, project_info=project_info,
+            template_idm=template_idm
             max_int_wall_thickness=wall_thickness,
             max_adjacent_sub_face_dist=adjacency_distance
         )

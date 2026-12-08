@@ -3,6 +3,7 @@ import os
 import math
 import pathlib
 import shutil
+import tempfile
 from typing import List, Tuple
 
 from ladybug_geometry.bounding import bounding_box, overlapping_bounding_boxes
@@ -13,13 +14,18 @@ from honeybee.facetype import RoofCeiling, Wall, Floor, AirBoundary, get_type_fr
 from honeybee.boundarycondition import Surface
 from honeybee.typing import number_string
 
-from .archive import zip_folder_to_idm
+from .archive import zip_folder_to_idm, unzip_idm_to_folder
 from .config import folders
 from .bldgbody import section_to_idm, IDA_ICE_BUILDING_BODY_TOL
 from .site import project_info_to_climate_header, epw_to_prn
 from .typing import clean_idaice_string
 from .shade import shades_to_idm, shade_meshes_to_idm
 from .face import face_to_idm, opening_to_idm, face_reference_plane
+from .template import (
+    find_template_root,
+    copy_template_subfolder,
+    merge_template_building_idm,
+)
 
 
 def ceilings_to_idm(
@@ -421,7 +427,7 @@ def prepare_folder(bldg_name: str, out_folder: str) -> List[pathlib.Path]:
 
 
 def model_to_idm(
-    model, out_folder, name=None, project_info=None,
+    model, out_folder, name=None, project_info=None, template_idm=None,
     max_int_wall_thickness=0.40, max_adjacent_sub_face_dist=0.40,
     debug=False
 ):
@@ -436,6 +442,10 @@ def model_to_idm(
             and north_angle written into the IDM. If a weather file has been associated
             with the project_info, a .PRN file will be written from the EPW and
             will be referenced within the IDM. (Default: None).
+        template_idm: Optional path to an existing IDM file to be used as a starting
+            point for translation. When provided, content in the template IDM is
+            preserved and matching or new data from the Honeybee model is added or
+            replaced without overwriting the template file. (Default: None).
         max_int_wall_thickness: Maximum thickness of the interior wall in meters. IDA-ICE
             expects the input model to have a gap between the rooms that represents
             the wall thickness. This value must be smaller than the smallest Room
@@ -517,6 +527,24 @@ def model_to_idm(
     original_name = name or model.display_name
     name = pathlib.Path(original_name).stem
     bldg_name = name or model.display_name
+    idm_name = original_name if original_name.endswith('.idm') else f'{original_name}.idm'
+
+    tpl_path = None
+    if template_idm is not None:
+        tpl_path = pathlib.Path(template_idm)
+        if not tpl_path.is_file():
+            raise FileNotFoundError(
+                f'Template IDM file was not found: {template_idm}'
+            )
+        target_idm = pathlib.Path(out_folder).joinpath(idm_name)
+        target_model_folder = pathlib.Path(out_folder).joinpath(bldg_name)
+        resolved_tpl = tpl_path.resolve()
+        if resolved_tpl == target_idm.resolve() or \
+                target_model_folder.resolve() in resolved_tpl.parents:
+            raise ValueError(
+                f'Output IDM path "{target_idm}" cannot overwrite template_idm '
+                f'"{tpl_path}".'
+            )
 
     base_folder, model_folder, bldg_folder, bldg_file = \
         prepare_folder(bldg_name, out_folder)
@@ -528,8 +556,11 @@ def model_to_idm(
     climate_header, city = project_info_to_climate_header(project_info)
     north_angle = 0 if project_info is None or project_info.north_angle == 0 \
         else -project_info.north_angle
-    if project_info is not None and project_info.default_epw_file is not None \
-            and folders.default_prn_folder is not None:
+    has_epw = bool(
+        project_info is not None and project_info.default_epw_file is not None
+        and folders.default_prn_folder is not None
+    )
+    if has_epw:
         prn_path = epw_to_prn(project_info.default_epw_file)
         prn_base = os.path.basename(prn_path)[:-4]
         with open(prn_path, 'r') as f:
@@ -538,73 +569,116 @@ def model_to_idm(
     else:
         prn_path, start_air = 'clim:Kalmar.prn', '6.92'
 
-    # create building file that includes building bodies and a reference to the rooms
-    with bldg_file.open('w', encoding='utf-8') as bldg:
-        header = f';IDA {VERSION} Data UTF-8\n' \
-            f'(DOCUMENT-HEADER :TYPE BUILDING :N "{bldg_name}" :MS 6 :CK ' \
-            '((RECENT (WINDEF . "Double Clear Air (WIN7)"))) ' \
-            f':PARENT ICE :APP (ICE :VER {VERSION}))\n'
-        bldg.write(header)
-        bldg.write(climate_header)
+    shades_idm = shades_to_idm(model.shades, model.tolerance, dec_count)
+    shade_meshes_idm = shade_meshes_to_idm(
+        model.shade_meshes, model.tolerance, dec_count
+    )
+    sections = section_to_idm(
+        model, max_int_wall_thickness=max_int_wall_thickness,
+        decimal_places=dec_count
+    )
 
-        # add template values
-        bldg_template = templates_folder.joinpath('building.idm')
-        for count, line in enumerate(bldg_template.open('r', encoding='utf-8')):
-            # this is to remove the random bug that adds new character ﻿ at
-            # the start of the line
-            if count == 0 and line[0] != '(':
-                line = line[1:]
-            if line.startswith('((SOURCE-FILE :DOCUMENT-PATH'):
-                line = line.replace('clim:Kalmar.prn', prn_path)
-            if line.startswith(' (:VAR :N TAIR :V 6.92'):
-                line = line.replace('6.92', start_air)
-            elif line.startswith('(:RES :N LOCATION :V '):
-                line = line.replace('Kalmar', city)
-            bldg.write(line)
-
-        # site object
-        site_idm = '((SITE-OBJECT :N SITE)\n' \
-            ' (:PAR :N SITE-AREA :V #(-100.0 -80.0 150.0 100.0))\n' \
-            ' (:PAR :N ORIENTATION :V {})\n'.format(north_angle)
-        bldg.write(site_idm)
-        has_shade = model.shade_meshes or model.shades
-        if has_shade:
-            bldg.write(' ((AGGREGATE :N ARCDATA)\n')
-        # add shades to building if any
-        shades_idm = shades_to_idm(model.shades, model.tolerance, dec_count)
-        bldg.write(shades_idm)
-        shades_idm = shade_meshes_to_idm(model.shade_meshes, model.tolerance, dec_count)
-        bldg.write(shades_idm)
-        # end of site object
-        if has_shade:
-            bldg.write('))\n')
-        else:
-            bldg.write(')\n')
-        # create a building sections/bodies for the building
-        sections = section_to_idm(
-            model, max_int_wall_thickness=max_int_wall_thickness,
-            decimal_places=dec_count
-        )
-        bldg.write(sections)
-
-        # add reference to rooms as zones
-        for room in model.rooms:
-            bldg.write(f'((CE-ZONE :N "{room.display_name}" :T ZONE))\n')
-
-        bldg.write(f'\n;[end of {bldg_name}.idm]\n')
-
-    # copy all the template files
     templates = [
         'plant.idm', 'ahu.idc', 'ahu.idm', 'electrical system.idm'
     ]
-    for template in templates:
-        template_file = templates_folder.joinpath(template)
-        target_file = bldg_folder.joinpath(template)
-        with target_file.open('w', encoding='utf-8') as outf, \
-                template_file.open('r', encoding='utf-8') as inf:
-            for line in inf:
-                outf.write(f'{line.rstrip()}\n')
-            outf.write(f';[end of {bldg_name}\\{template_file}]\n')
+    if tpl_path is not None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_path = pathlib.Path(tmp_dir)
+            unzip_idm_to_folder(tpl_path, tmp_path)
+            tpl_bldg_file, tpl_sub_folder = find_template_root(tmp_path, tpl_path)
+            merged_bldg = merge_template_building_idm(
+                tpl_bldg_file=tpl_bldg_file,
+                bldg_name=bldg_name,
+                version=VERSION,
+                climate_header=climate_header,
+                city=city,
+                has_location=bool(
+                    project_info is not None and project_info.location is not None
+                ),
+                has_epw=has_epw,
+                prn_path=prn_path,
+                start_air=start_air,
+                north_angle=-project_info.north_angle if (
+                    project_info is not None and project_info.north_angle != 0
+                ) else (0 if project_info is not None else None),
+                shades_idm=shades_idm,
+                shade_meshes_idm=shade_meshes_idm,
+                sections_idm=sections,
+                zone_names=[room.display_name for room in model.rooms],
+            )
+            bldg_file.write_text(merged_bldg, encoding='utf-8')
+            copy_template_subfolder(
+                tpl_sub_folder, bldg_folder, tpl_bldg_file.stem, bldg_name
+            )
+        # ensure the 4 standard files exist if any were absent from the template
+        for template in templates:
+            target_file = bldg_folder.joinpath(template)
+            if not target_file.exists():
+                template_file = templates_folder.joinpath(template)
+                with target_file.open('w', encoding='utf-8') as outf, \
+                        template_file.open('r', encoding='utf-8') as inf:
+                    for line in inf:
+                        outf.write(f'{line.rstrip()}\n')
+                    outf.write(f';[end of {bldg_name}\\{template_file}]\n')
+    else:
+        # create building file that includes building bodies and a reference to the rooms
+        with bldg_file.open('w', encoding='utf-8') as bldg:
+            header = f';IDA {VERSION} Data UTF-8\n' \
+                f'(DOCUMENT-HEADER :TYPE BUILDING :N "{bldg_name}" :MS 6 :CK ' \
+                '((RECENT (WINDEF . "Double Clear Air (WIN7)"))) ' \
+                f':PARENT ICE :APP (ICE :VER {VERSION}))\n'
+            bldg.write(header)
+            bldg.write(climate_header)
+
+            # add template values
+            bldg_template = templates_folder.joinpath('building.idm')
+            for count, line in enumerate(bldg_template.open('r', encoding='utf-8')):
+                # this is to remove the random bug that adds new character ﻿ at
+                # the start of the line
+                if count == 0 and line[0] != '(':
+                    line = line[1:]
+                if line.startswith('((SOURCE-FILE :DOCUMENT-PATH'):
+                    line = line.replace('clim:Kalmar.prn', prn_path)
+                if line.startswith(' (:VAR :N TAIR :V 6.92'):
+                    line = line.replace('6.92', start_air)
+                elif line.startswith('(:RES :N LOCATION :V '):
+                    line = line.replace('Kalmar', city)
+                bldg.write(line)
+
+            # site object
+            site_idm = '((SITE-OBJECT :N SITE)\n' \
+                ' (:PAR :N SITE-AREA :V #(-100.0 -80.0 150.0 100.0))\n' \
+                ' (:PAR :N ORIENTATION :V {})\n'.format(north_angle)
+            bldg.write(site_idm)
+            has_shade = model.shade_meshes or model.shades
+            if has_shade:
+                bldg.write(' ((AGGREGATE :N ARCDATA)\n')
+            # add shades to building if any
+            bldg.write(shades_idm)
+            bldg.write(shade_meshes_idm)
+            # end of site object
+            if has_shade:
+                bldg.write('))\n')
+            else:
+                bldg.write(')\n')
+            # create a building sections/bodies for the building
+            bldg.write(sections)
+
+            # add reference to rooms as zones
+            for room in model.rooms:
+                bldg.write(f'((CE-ZONE :N "{room.display_name}" :T ZONE))\n')
+
+            bldg.write(f'\n;[end of {bldg_name}.idm]\n')
+
+        # copy all the template files
+        for template in templates:
+            template_file = templates_folder.joinpath(template)
+            target_file = bldg_folder.joinpath(template)
+            with target_file.open('w', encoding='utf-8') as outf, \
+                    template_file.open('r', encoding='utf-8') as inf:
+                for line in inf:
+                    outf.write(f'{line.rstrip()}\n')
+                outf.write(f';[end of {bldg_name}\\{template_file}]\n')
 
     # write rooms
     template_room = templates_folder.joinpath('room.idm')
@@ -626,9 +700,7 @@ def model_to_idm(
             footer = f'\n;[end of {bldg_name}\\{room_name}.idm]\n'
             rm.write(footer)
 
-    if not original_name.endswith('.idm'):
-        original_name = f'{original_name}.idm'
-    idm_file = base_folder.joinpath(original_name)
+    idm_file = base_folder.joinpath(idm_name)
     zip_folder_to_idm(model_folder, idm_file)
 
     # clean up the folder

@@ -19,3 +19,14 @@ def zip_folder_to_idm(folder: pathlib.Path, idm_file: pathlib.Path):
     with py7zr.SevenZipFile(idm_file, 'w', filters=filters) as archive:
         for f in pathlib.Path(folder).glob('*'):
             archive.writeall(f, f.relative_to(folder))
+
+
+def unzip_idm_to_folder(idm_file: pathlib.Path, folder: pathlib.Path):
+    """Extract an idm file to a folder.
+
+    Args:
+        idm_file: The input idm file.
+        folder: The target folder into which the idm file will be extracted.
+    """
+    with py7zr.SevenZipFile(idm_file, 'r') as archive:
+        archive.extractall(path=folder)
