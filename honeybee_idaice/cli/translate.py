@@ -24,11 +24,11 @@ def translate():
 @click.argument('model-file', type=click.Path(
     exists=True, file_okay=True, dir_okay=False, resolve_path=True))
 @click.option(
-    '--project-info', '-pi', help='Full path to a ladybug ProjectInfo '
-    'JSON that describes criteria about the project site. This will be '
-    'used to fill in any information that is not described in the '
-    '--sim-par-json or --epw-file. Otherwise, these two options override '
-    'whatever is specified within the --project-info.', default=None, show_default=True,
+    '--project-info', '-pi', help='Full path to a ladybug ProjectInfo JSON that '
+    'describes criteria about the project site. When specified, this will result in '
+    'the location and north_angle written into the IDM. If a weather file has been '
+    'associated with the project_info, a .PRN file will be written from the EPW and '
+    'will be referenced within the IDM.', default=None, show_default=True,
     type=click.Path(exists=True, file_okay=True, dir_okay=False, resolve_path=True))
 @click.option(
     '--wall-thickness', '-t', help='Maximum thickness of the interior walls. This '
@@ -101,10 +101,10 @@ def model_to_idm(
     Args:
         model_file: Full path to a Honeybee Model file (HBJSON or HBpkl).
         project_info: Full path to a ladybug ProjectInfo JSON that describes
-            criteria about the project site. This will be used to fill in any
-            information that is not described in the sim_par_json or epw_file.
-            Otherwise, these two options override whatever is specified within
-            the project_info.
+            criteria about the project site. When specified, this will result in
+            the location and north_angle written into the IDM. If a weather file
+            has been associated with the project_info, a .PRN file will be written
+            from the EPW and will be referenced within the IDM.
         wall_thickness: Maximum thickness of the interior walls. This can include
             the units of the distance (eg. 1.5ft) or, if no units are provided,
             the value will be assumed to be in meters (the native units of IDA-ICE).
