@@ -1,0 +1,7 @@
+honeybee\_idaice.template module
+================================
+
+.. automodule:: honeybee_idaice.template
+   :members:
+   :undoc-members:
+   :show-inheritance:

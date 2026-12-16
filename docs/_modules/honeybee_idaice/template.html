@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>honeybee_idaice.template &#8212; honeybee-idaice  documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/bootstrap-sphinx.css?v=0bf093e7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e6365d57" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+<link rel="icon" type="image/x-icon" href="https://github.com/ladybug-tools/artwork/raw/refs/heads/master/icons_bugs/ico/honeybee.ico">
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script type="text/javascript" src="../../_static/js/jquery-1.11.0.min.js "></script>
+<script type="text/javascript" src="../../_static/js/jquery-fix.js "></script>
+<script type="text/javascript" src="../../_static/bootstrap-3.3.7/js/bootstrap.min.js "></script>
+<script type="text/javascript" src="../../_static/bootstrap-sphinx.js "></script>
+
+  </head><body>
+
+  <div id="navbar" class="navbar navbar-inverse navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".nav-collapse">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="../../index.html">
+          honeybee-idaice</a>
+        <span class="navbar-text navbar-version pull-left"><b></b></span>
+      </div>
+
+        <div class="collapse navbar-collapse nav-collapse">
+          <ul class="nav navbar-nav">
+            
+            
+              <li class="dropdown globaltoc-container">
+  <a role="button"
+     id="dLabelGlobalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="../../index.html">Site <b class="caret"></b></a>
+  <ul class="dropdown-menu globaltoc"
+      role="menu"
+      aria-labelledby="dLabelGlobalToc"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli/index.html">CLI Docs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli/index.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli/index.html#commands">Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../cli/translate.html">translate</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cli/translate.html#honeybee-idaice-translate">honeybee-idaice translate</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../cli/translate.html#honeybee-idaice-translate-model-to-idm">model-to-idm</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../honeybee_idaice.html">honeybee_idaice package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../honeybee_idaice.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.cli.html">honeybee_idaice.cli package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.cli.html#submodules">Submodules</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../honeybee_idaice.cli.translate.html">honeybee_idaice.cli.translate module</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../honeybee_idaice.cli.translate.html#honeybee_idaice.cli.translate.model_to_idm"><code class="docutils literal notranslate"><span class="pre">model_to_idm()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.cli.html#module-honeybee_idaice.cli">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.properties.html">honeybee_idaice.properties package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.properties.html#submodules">Submodules</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../honeybee_idaice.properties.model.html">honeybee_idaice.properties.model module</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties"><code class="docutils literal notranslate"><span class="pre">ModelIDAICEProperties</span></code></a><ul>
+<li class="toctree-l7"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties.ToString"><code class="docutils literal notranslate"><span class="pre">ToString()</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties.apply_properties_from_dict"><code class="docutils literal notranslate"><span class="pre">apply_properties_from_dict()</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties.check_for_extension"><code class="docutils literal notranslate"><span class="pre">check_for_extension()</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties.to_dict"><code class="docutils literal notranslate"><span class="pre">to_dict()</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../honeybee_idaice.properties.model.html#honeybee_idaice.properties.model.ModelIDAICEProperties.host"><code class="docutils literal notranslate"><span class="pre">host</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.properties.html#module-honeybee_idaice.properties">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../honeybee_idaice.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.archive.html">honeybee_idaice.archive module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.archive.html#honeybee_idaice.archive.unzip_idm_to_folder"><code class="docutils literal notranslate"><span class="pre">unzip_idm_to_folder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.archive.html#honeybee_idaice.archive.zip_folder_to_idm"><code class="docutils literal notranslate"><span class="pre">zip_folder_to_idm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.bldgbody.html">honeybee_idaice.bldgbody module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.bldgbody.html#honeybee_idaice.bldgbody.section_to_idm"><code class="docutils literal notranslate"><span class="pre">section_to_idm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.config.html">honeybee_idaice.config module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.config.html#honeybee_idaice.config.Folders"><code class="docutils literal notranslate"><span class="pre">Folders</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../honeybee_idaice.config.html#honeybee_idaice.config.Folders.config_file"><code class="docutils literal notranslate"><span class="pre">config_file</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../honeybee_idaice.config.html#honeybee_idaice.config.Folders.default_prn_folder"><code class="docutils literal notranslate"><span class="pre">default_prn_folder</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.face.html">honeybee_idaice.face module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.face.html#honeybee_idaice.face.face_reference_plane"><code class="docutils literal notranslate"><span class="pre">face_reference_plane()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.face.html#honeybee_idaice.face.face_to_idm"><code class="docutils literal notranslate"><span class="pre">face_to_idm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.face.html#honeybee_idaice.face.opening_to_idm"><code class="docutils literal notranslate"><span class="pre">opening_to_idm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.shade.html">honeybee_idaice.shade module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.shade.html#honeybee_idaice.shade.shade_meshes_to_idm"><code class="docutils literal notranslate"><span class="pre">shade_meshes_to_idm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.shade.html#honeybee_idaice.shade.shades_to_idm"><code class="docutils literal notranslate"><span class="pre">shades_to_idm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.site.html">honeybee_idaice.site module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.site.html#honeybee_idaice.site.epw_to_prn"><code class="docutils literal notranslate"><span class="pre">epw_to_prn()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.site.html#honeybee_idaice.site.project_info_to_climate_header"><code class="docutils literal notranslate"><span class="pre">project_info_to_climate_header()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.template.html">honeybee_idaice.template module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.template.html#honeybee_idaice.template.copy_template_subfolder"><code class="docutils literal notranslate"><span class="pre">copy_template_subfolder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.template.html#honeybee_idaice.template.find_template_root"><code class="docutils literal notranslate"><span class="pre">find_template_root()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.template.html#honeybee_idaice.template.get_expr_info"><code class="docutils literal notranslate"><span class="pre">get_expr_info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.template.html#honeybee_idaice.template.merge_template_building_idm"><code class="docutils literal notranslate"><span class="pre">merge_template_building_idm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.template.html#honeybee_idaice.template.parse_idm_blocks"><code class="docutils literal notranslate"><span class="pre">parse_idm_blocks()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.typing.html">honeybee_idaice.typing module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.typing.html#honeybee_idaice.typing.clean_idaice_string"><code class="docutils literal notranslate"><span class="pre">clean_idaice_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.writer.html">honeybee_idaice.writer module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.ceilings_to_idm"><code class="docutils literal notranslate"><span class="pre">ceilings_to_idm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.deconstruct_room"><code class="docutils literal notranslate"><span class="pre">deconstruct_room()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.model_to_idm"><code class="docutils literal notranslate"><span class="pre">model_to_idm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.prepare_folder"><code class="docutils literal notranslate"><span class="pre">prepare_folder()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.prepare_model"><code class="docutils literal notranslate"><span class="pre">prepare_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer.html#honeybee_idaice.writer.room_to_idm"><code class="docutils literal notranslate"><span class="pre">room_to_idm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../honeybee_idaice.writer_obj.html">honeybee_idaice.writer_obj module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../honeybee_idaice.writer_obj.html#honeybee_idaice.writer_obj.hbjson_to_idm_obj"><code class="docutils literal notranslate"><span class="pre">hbjson_to_idm_obj()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../honeybee_idaice.html#module-honeybee_idaice">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</ul>
+</li>
+              
+                <li class="dropdown">
+  <a role="button"
+     id="dLabelLocalToc"
+     data-toggle="dropdown"
+     data-target="#"
+     href="#">Page <b class="caret"></b></a>
+  <ul class="dropdown-menu localtoc"
+      role="menu"
+      aria-labelledby="dLabelLocalToc"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli/index.html">CLI Docs</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../honeybee_idaice.html">honeybee_idaice package</a></li>
+</ul>
+</ul>
+</li>
+              
+            
+            
+              
+                
+              
+            
+            
+            
+            
+              <li class="hidden-sm"></li>
+            
+          </ul>
+
+          
+            
+<form class="navbar-form navbar-right" action="../../search.html" method="get">
+ <div class="form-group">
+  <input type="text" name="q" class="form-control" placeholder="Search" />
+ </div>
+  <input type="hidden" name="check_keywords" value="yes" />
+  <input type="hidden" name="area" value="default" />
+</form>
+          
+        </div>
+    </div>
+  </div>
+
+<div class="container">
+  <div class="row">
+      <div class="col-md-4">
+        <div id="sidebar" class="bs-sidenav" role="complementary"><ul>
+<li class="toctree-l1"><a class="reference internal" href="../../cli/index.html">CLI Docs</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../honeybee_idaice.html">honeybee_idaice package</a></li>
+</ul>
+
+        </div>
+      </div>
+    <div class="body col-md-8 content" role="main">
+      
+  <h1>Source code for honeybee_idaice.template</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Utilities for reading and merging template IDM files."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_strip_quotes</span><span class="p">(</span><span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Remove surrounding double quotes from an IDM string token if present."""</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">val</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'"'</span> <span class="ow">and</span> <span class="n">val</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">val</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">val</span>
+
+
+<div class="viewcode-block" id="parse_idm_blocks">
+<a class="viewcode-back" href="../../honeybee_idaice.template.html#honeybee_idaice.template.parse_idm_blocks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_idm_blocks</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Parse an IDM text into top-level blocks while preserving comments and whitespace.</span>
+
+<span class="sd">    Each block is a tuple of ``(kind, content)`` where ``kind`` is one of</span>
+<span class="sd">    ``'ws'``, ``'comment'``, ``'expr'``, or ``'other'``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'</span><span class="se">\ufeff</span><span class="s1">'</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">i</span>
+            <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+                <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="p">]))</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">j</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s1">';'</span><span class="p">:</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">n</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'comment'</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="p">]))</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">j</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">i</span>
+            <span class="n">depth</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">in_str</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+                <span class="n">ch</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">esc</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">elif</span> <span class="n">in_str</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+                        <span class="n">in_str</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">elif</span> <span class="n">in_pipe</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+                        <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+                        <span class="n">in_str</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+                        <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">';'</span><span class="p">:</span>
+                        <span class="n">nl</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+                        <span class="n">i</span> <span class="o">=</span> <span class="n">n</span> <span class="k">if</span> <span class="n">nl</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="n">nl</span>
+                        <span class="k">continue</span>
+                    <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+                        <span class="n">depth</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+                        <span class="n">depth</span> <span class="o">-=</span> <span class="mi">1</span>
+                        <span class="k">if</span> <span class="n">depth</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+                            <span class="k">break</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">depth</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s1">'Unbalanced parentheses in IDM starting at index </span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s1">.'</span>
+                <span class="p">)</span>
+            <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">i</span><span class="p">]))</span>
+            <span class="k">continue</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">text</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span> <span class="ow">and</span> <span class="n">text</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'();'</span><span class="p">:</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'other'</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">j</span><span class="p">]))</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">j</span>
+    <span class="k">return</span> <span class="n">blocks</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tokenize_list</span><span class="p">(</span><span class="n">list_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Return top-level tokens ``(token, start, end)`` inside a ``(...)`` expression."""</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">hn</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_str</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+            <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">';'</span><span class="p">:</span>
+            <span class="n">nl</span> <span class="o">=</span> <span class="n">list_str</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">hn</span><span class="p">)</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">hn</span> <span class="k">if</span> <span class="n">nl</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="n">nl</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">k</span>
+            <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">esc</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">break</span>
+                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">list_str</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">k</span><span class="p">],</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">k</span>
+            <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">esc</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">:</span>
+                    <span class="n">esc</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">break</span>
+                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">list_str</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">k</span><span class="p">],</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">'(#'</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">k</span>
+            <span class="k">if</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'#'</span><span class="p">:</span>
+                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span> <span class="ow">and</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span> <span class="ow">and</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">isalpha</span><span class="p">():</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span> <span class="ow">and</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+                <span class="n">depth</span> <span class="o">=</span> <span class="mi">0</span>
+                <span class="n">in_str</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span><span class="p">:</span>
+                    <span class="n">ch</span> <span class="o">=</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="n">esc</span><span class="p">:</span>
+                        <span class="n">esc</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">:</span>
+                        <span class="n">esc</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">elif</span> <span class="n">in_str</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+                            <span class="n">in_str</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">elif</span> <span class="n">in_pipe</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+                            <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">False</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'"'</span><span class="p">:</span>
+                            <span class="n">in_str</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'|'</span><span class="p">:</span>
+                            <span class="n">in_pipe</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">';'</span><span class="p">:</span>
+                            <span class="n">nl</span> <span class="o">=</span> <span class="n">list_str</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">hn</span><span class="p">)</span>
+                            <span class="n">k</span> <span class="o">=</span> <span class="n">hn</span> <span class="k">if</span> <span class="n">nl</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="n">nl</span>
+                            <span class="k">continue</span>
+                        <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+                            <span class="n">depth</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+                            <span class="n">depth</span> <span class="o">-=</span> <span class="mi">1</span>
+                            <span class="k">if</span> <span class="n">depth</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                                <span class="k">break</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span> <span class="ow">and</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'()'</span><span class="p">:</span>
+                    <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">list_str</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">k</span><span class="p">],</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">k</span>
+            <span class="k">while</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">hn</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span> <span class="ow">and</span> <span class="n">list_str</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s1">'()'</span><span class="p">:</span>
+                <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">list_str</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">k</span><span class="p">],</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">tokens</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split_compound_expr</span><span class="p">(</span><span class="n">expr_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""Split an IDM expression into ``(is_compound, header_str, inner_blocks)``."""</span>
+    <span class="n">inner</span> <span class="o">=</span> <span class="n">expr_str</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">inner_blocks</span> <span class="o">=</span> <span class="n">parse_idm_blocks</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span>
+    <span class="n">first_expr_idx</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">inner_blocks</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">first_expr_idx</span> <span class="o">=</span> <span class="n">idx</span>
+            <span class="k">break</span>
+    <span class="c1"># Check if the very first non-ws/non-comment token inside '(' is '('</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">expr_str</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">expr_str</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">is_compound</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">expr_str</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span> <span class="ow">and</span> <span class="n">first_expr_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">is_compound</span><span class="p">:</span>
+        <span class="n">header_str</span> <span class="o">=</span> <span class="n">inner_blocks</span><span class="p">[</span><span class="n">first_expr_idx</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="n">header_str</span><span class="p">,</span> <span class="n">inner_blocks</span>
+    <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="n">expr_str</span><span class="p">,</span> <span class="n">inner_blocks</span>
+
+
+<div class="viewcode-block" id="get_expr_info">
+<a class="viewcode-back" href="../../honeybee_idaice.template.html#honeybee_idaice.template.get_expr_info">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_expr_info</span><span class="p">(</span><span class="n">expr_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Return ``(tag, name)`` for a top-level or child IDM expression."""</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">header_str</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">expr_str</span><span class="p">)</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">_tokenize_list</span><span class="p">(</span><span class="n">header_str</span><span class="p">)</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">tokens</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tok</span> <span class="o">==</span> <span class="s1">':N'</span> <span class="ow">and</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">_strip_quotes</span><span class="p">(</span><span class="n">tokens</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">tag</span><span class="p">,</span> <span class="n">name</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_set_kw_value</span><span class="p">(</span><span class="n">list_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">keyword</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">new_value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Replace or insert ``keyword new_value`` inside a simple ``(...)`` list."""</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">_tokenize_list</span><span class="p">(</span><span class="n">list_str</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tok</span> <span class="o">==</span> <span class="n">keyword</span> <span class="ow">and</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">tokens</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">list_str</span><span class="p">[:</span><span class="n">s</span><span class="p">]</span><span class="si">}{</span><span class="n">new_value</span><span class="si">}{</span><span class="n">list_str</span><span class="p">[</span><span class="n">e</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span>
+    <span class="c1"># Insert before closing ')'</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">list_str</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">keyword</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s1">)'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_compound_header</span><span class="p">(</span><span class="n">expr_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">updates</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Update keyword values on the header of a simple or compound expression."""</span>
+    <span class="n">is_compound</span><span class="p">,</span> <span class="n">header_str</span><span class="p">,</span> <span class="n">inner_blocks</span> <span class="o">=</span> <span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">expr_str</span><span class="p">)</span>
+    <span class="n">new_header</span> <span class="o">=</span> <span class="n">header_str</span>
+    <span class="k">for</span> <span class="n">kw</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">updates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">new_header</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">new_header</span><span class="p">,</span> <span class="n">kw</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_compound</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">new_header</span>
+    <span class="n">replaced</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">out_parts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'('</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">inner_blocks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">replaced</span> <span class="ow">and</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">out_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new_header</span><span class="p">)</span>
+            <span class="n">replaced</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+    <span class="n">out_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">')'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out_parts</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_merge_compound_children</span><span class="p">(</span>
+    <span class="n">parent_expr</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">new_children</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">replace_tags</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Merge child expressions into a compound expression, replacing matching ``:N``."""</span>
+    <span class="n">is_compound</span><span class="p">,</span> <span class="n">header_str</span><span class="p">,</span> <span class="n">inner_blocks</span> <span class="o">=</span> <span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">parent_expr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_compound</span><span class="p">:</span>
+        <span class="c1"># Upgrade simple empty aggregate e.g. (AGGREGATE :N ARCDATA) -&gt; ((AGGREGATE ...) ...)</span>
+        <span class="n">inner_body</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">new_children</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'(</span><span class="si">{</span><span class="n">header_str</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">inner_body</span><span class="si">}</span><span class="s1">)'</span>
+
+    <span class="n">new_by_key</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">new_order</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">new_children</span><span class="p">:</span>
+        <span class="n">tag</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_by_key</span><span class="p">:</span>
+            <span class="n">new_order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">new_by_key</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="n">handled</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">out_blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">inner_blocks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seen_header</span><span class="p">:</span>
+            <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+                <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">tag</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">new_by_key</span> <span class="ow">and</span> <span class="p">(</span><span class="n">replace_tags</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">replace_tags</span><span class="p">):</span>
+                <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">new_by_key</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+                <span class="n">handled</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+                <span class="k">continue</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+
+    <span class="c1"># Trim trailing whitespace inside parent_expr, append remaining children, close ')'</span>
+    <span class="k">while</span> <span class="n">out_blocks</span> <span class="ow">and</span> <span class="n">out_blocks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'ws'</span><span class="p">:</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">new_order</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">handled</span><span class="p">:</span>
+            <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">  '</span><span class="p">))</span>
+            <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">new_by_key</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="s1">'('</span> <span class="o">+</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out_blocks</span><span class="p">)</span> <span class="o">+</span> <span class="s1">')'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_site_object</span><span class="p">(</span>
+    <span class="n">site_expr</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">north_angle</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">shade_exprs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Update ORIENTATION (if provided) and merge shades into SITE-OBJECT."""</span>
+    <span class="n">is_compound</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">inner_blocks</span> <span class="o">=</span> <span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">site_expr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_compound</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">site_expr</span>
+
+    <span class="n">out_blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">found_orientation</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">found_arcdata</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">inner_blocks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seen_header</span><span class="p">:</span>
+            <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+                <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">tag</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">':PAR'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'ORIENTATION'</span> <span class="ow">and</span> <span class="n">north_angle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="s1">':V'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">north_angle</span><span class="p">))</span>
+                <span class="n">found_orientation</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'AGGREGATE'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'ARCDATA'</span> <span class="ow">and</span> <span class="n">shade_exprs</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_merge_compound_children</span><span class="p">(</span>
+                    <span class="n">content</span><span class="p">,</span> <span class="n">shade_exprs</span><span class="p">,</span> <span class="n">replace_tags</span><span class="o">=</span><span class="p">(</span><span class="s1">'AGGREGATE-VTK'</span><span class="p">,)</span>
+                <span class="p">)</span>
+                <span class="n">found_arcdata</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+
+    <span class="k">while</span> <span class="n">out_blocks</span> <span class="ow">and</span> <span class="n">out_blocks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'ws'</span><span class="p">:</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">north_angle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">found_orientation</span><span class="p">:</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1"> '</span><span class="p">))</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'(:PAR :N ORIENTATION :V </span><span class="si">{</span><span class="n">north_angle</span><span class="si">}</span><span class="s1">)'</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">shade_exprs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">found_arcdata</span><span class="p">:</span>
+        <span class="n">shades_body</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shade_exprs</span><span class="p">)</span>
+        <span class="n">arcdata</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'((AGGREGATE :N ARCDATA)</span><span class="se">\n</span><span class="si">{</span><span class="n">shades_body</span><span class="si">}</span><span class="s1">)'</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1"> '</span><span class="p">))</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">arcdata</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="s1">'('</span> <span class="o">+</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out_blocks</span><span class="p">)</span> <span class="o">+</span> <span class="s1">')'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_update_source_file</span><span class="p">(</span><span class="n">source_expr</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prn_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start_air</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Update DOCUMENT-PATH, SF, and TAIR on a CLIMATE-FILE SOURCE-FILE expression."""</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">_tokenize_list</span><span class="p">(</span><span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">source_expr</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">updates</span> <span class="o">=</span> <span class="p">{</span><span class="s1">':DOCUMENT-PATH'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">prn_path</span><span class="si">}</span><span class="s1">"'</span><span class="p">}</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">tok</span> <span class="o">==</span> <span class="s1">':SF'</span> <span class="k">for</span> <span class="n">tok</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">):</span>
+        <span class="n">updates</span><span class="p">[</span><span class="s1">':SF'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">prn_path</span><span class="si">}</span><span class="s1">"'</span>
+    <span class="n">updated</span> <span class="o">=</span> <span class="n">_update_compound_header</span><span class="p">(</span><span class="n">source_expr</span><span class="p">,</span> <span class="n">updates</span><span class="p">)</span>
+
+    <span class="n">is_compound</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">inner_blocks</span> <span class="o">=</span> <span class="n">_split_compound_expr</span><span class="p">(</span><span class="n">updated</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_compound</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">updated</span>
+
+    <span class="n">out_blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">inner_blocks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">seen_header</span><span class="p">:</span>
+            <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+                <span class="n">seen_header</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">tag</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">':VAR'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'TAIR'</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="s1">':V'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">start_air</span><span class="p">))</span>
+        <span class="n">out_blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="s1">'('</span> <span class="o">+</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out_blocks</span><span class="p">)</span> <span class="o">+</span> <span class="s1">')'</span>
+
+
+<div class="viewcode-block" id="find_template_root">
+<a class="viewcode-back" href="../../honeybee_idaice.template.html#honeybee_idaice.template.find_template_root">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_template_root</span><span class="p">(</span><span class="n">extracted_dir</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">template_path</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Locate the root building ``.idm`` file and subfolder in an extracted template."""</span>
+    <span class="n">root_idms</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">extracted_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'.idm'</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">root_idms</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'Template IDM "</span><span class="si">{</span><span class="n">template_path</span><span class="si">}</span><span class="s1">" does not contain a root .idm file.'</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">root_idms</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">tpl_bldg_file</span> <span class="o">=</span> <span class="n">root_idms</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">matching</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">root_idms</span>
+            <span class="k">if</span> <span class="n">extracted_dir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span> <span class="o">==</span> <span class="n">template_path</span><span class="o">.</span><span class="n">stem</span>
+        <span class="p">]</span>
+        <span class="n">tpl_bldg_file</span> <span class="o">=</span> <span class="n">matching</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">matching</span> <span class="k">else</span> <span class="n">root_idms</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">tpl_sub_folder</span> <span class="o">=</span> <span class="n">extracted_dir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">tpl_bldg_file</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tpl_bldg_file</span><span class="p">,</span> <span class="n">tpl_sub_folder</span></div>
+
+
+
+<div class="viewcode-block" id="copy_template_subfolder">
+<a class="viewcode-back" href="../../honeybee_idaice.template.html#honeybee_idaice.template.copy_template_subfolder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_template_subfolder</span><span class="p">(</span>
+    <span class="n">tpl_sub_folder</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
+    <span class="n">bldg_folder</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
+    <span class="n">tpl_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">bldg_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Copy all files and directories from the template's subfolder to ``bldg_folder``."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tpl_sub_folder</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">return</span>
+    <span class="n">old_footer_prefix</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">';[end of </span><span class="si">{</span><span class="n">tpl_name</span><span class="si">}</span><span class="se">\\</span><span class="s1">'</span>
+    <span class="n">new_footer_prefix</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">';[end of </span><span class="si">{</span><span class="n">bldg_name</span><span class="si">}</span><span class="se">\\</span><span class="s1">'</span>
+
+    <span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="n">tpl_sub_folder</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s1">'*'</span><span class="p">):</span>
+        <span class="n">rel</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">tpl_sub_folder</span><span class="p">)</span>
+        <span class="n">dst</span> <span class="o">=</span> <span class="n">bldg_folder</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="n">rel</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="n">dst</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">dst</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'.idm'</span><span class="p">,</span> <span class="s1">'.idc'</span><span class="p">):</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tpl_name</span> <span class="o">!=</span> <span class="n">bldg_name</span> <span class="ow">and</span> <span class="n">old_footer_prefix</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+                <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">old_footer_prefix</span><span class="p">,</span> <span class="n">new_footer_prefix</span><span class="p">)</span>
+            <span class="n">dst</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="merge_template_building_idm">
+<a class="viewcode-back" href="../../honeybee_idaice.template.html#honeybee_idaice.template.merge_template_building_idm">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">merge_template_building_idm</span><span class="p">(</span>
+    <span class="n">tpl_bldg_file</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
+    <span class="n">bldg_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">climate_header</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">city</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">has_location</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">has_epw</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">prn_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">start_air</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">north_angle</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">shades_idm</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">shade_meshes_idm</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">sections_idm</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">zone_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Merge Honeybee model data into the building ``.idm`` file from a template."""</span>
+    <span class="n">raw_text</span> <span class="o">=</span> <span class="n">tpl_bldg_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="n">parse_idm_blocks</span><span class="p">(</span><span class="n">raw_text</span><span class="p">)</span>
+
+    <span class="c1"># Parse generated climate_header into LOCATION and CLIMATE-DEF blocks</span>
+    <span class="n">climate_exprs</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">parse_idm_blocks</span><span class="p">(</span><span class="n">climate_header</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">]</span>
+    <span class="n">new_loc_expr</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">climate_exprs</span> <span class="k">if</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'LOCATION'</span><span class="p">),</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">new_clim_expr</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">climate_exprs</span> <span class="k">if</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'CLIMATE-DEF'</span><span class="p">),</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">new_loc_name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">new_loc_expr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">new_loc_expr</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">new_clim_name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">new_clim_expr</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">new_clim_expr</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="c1"># Parse generated shades</span>
+    <span class="n">shade_exprs</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">c</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">parse_idm_blocks</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">shades_idm</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">shade_meshes_idm</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'expr'</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Parse generated CE-SECTIONs keyed by :N</span>
+    <span class="n">section_exprs</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">parse_idm_blocks</span><span class="p">(</span><span class="n">sections_idm</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'expr'</span><span class="p">]</span>
+    <span class="n">sections_by_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">section_order</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">sec</span> <span class="ow">in</span> <span class="n">section_exprs</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">sec_name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">sec</span><span class="p">)</span>
+        <span class="n">sections_by_name</span><span class="p">[</span><span class="n">sec_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">sec</span>
+        <span class="n">section_order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sec_name</span><span class="p">)</span>
+
+    <span class="c1"># Prepare CE-ZONEs keyed by :N</span>
+    <span class="n">zones_by_name</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">zn</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'((CE-ZONE :N "</span><span class="si">{</span><span class="n">zn</span><span class="si">}</span><span class="s1">" :T ZONE))'</span> <span class="k">for</span> <span class="n">zn</span> <span class="ow">in</span> <span class="n">zone_names</span>
+    <span class="p">}</span>
+
+    <span class="n">handled_sections</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">handled_zones</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">found_doc_header</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">found_loc</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">found_clim</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">found_site</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">replaced_loc</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">replaced_clim</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="c1"># First pass: update matching blocks in-place and track insertion landmarks</span>
+    <span class="n">processed</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'comment'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">content</span><span class="o">.</span><span class="n">lstrip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">';[end of '</span><span class="p">):</span>
+                <span class="k">continue</span>  <span class="c1"># will write updated footer at the end</span>
+            <span class="n">processed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+            <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">!=</span> <span class="s1">'expr'</span><span class="p">:</span>
+            <span class="n">processed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+            <span class="k">continue</span>
+
+        <span class="n">tag</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'DOCUMENT-HEADER'</span><span class="p">:</span>
+            <span class="n">found_doc_header</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="s1">':N'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">bldg_name</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'LOCATION'</span><span class="p">:</span>
+            <span class="n">found_loc</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">has_location</span> <span class="ow">and</span> <span class="n">new_loc_expr</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="n">new_loc_name</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">new_loc_expr</span>
+                <span class="n">replaced_loc</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'CLIMATE-DEF'</span><span class="p">:</span>
+            <span class="n">found_clim</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">has_epw</span> <span class="ow">and</span> <span class="n">new_clim_expr</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="n">new_clim_name</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">new_clim_expr</span>
+                <span class="n">replaced_clim</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">':RES'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'LOCATION'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">has_location</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="s1">':V'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">city</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">':RES'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'CLIMATE-DEF'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">has_epw</span> <span class="ow">and</span> <span class="n">new_clim_name</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_set_kw_value</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="s1">':V'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">new_clim_name</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'SOURCE-FILE'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'CLIMATE-FILE'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">has_epw</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">_update_source_file</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">prn_path</span><span class="p">,</span> <span class="n">start_air</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'SITE-OBJECT'</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'SITE'</span><span class="p">:</span>
+            <span class="n">found_site</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">content</span> <span class="o">=</span> <span class="n">_update_site_object</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">north_angle</span><span class="p">,</span> <span class="n">shade_exprs</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'CE-SECTION'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sections_by_name</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">sections_by_name</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="n">handled_sections</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">tag</span> <span class="o">==</span> <span class="s1">'CE-ZONE'</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">zones_by_name</span><span class="p">:</span>
+                <span class="n">content</span> <span class="o">=</span> <span class="n">zones_by_name</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+                <span class="n">handled_zones</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="n">processed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">content</span><span class="p">))</span>
+
+    <span class="c1"># Build expressions that still need to be inserted</span>
+    <span class="n">remaining_sections</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">sections_by_name</span><span class="p">[</span><span class="n">sn</span><span class="p">]</span> <span class="k">for</span> <span class="n">sn</span> <span class="ow">in</span> <span class="n">section_order</span> <span class="k">if</span> <span class="n">sn</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">handled_sections</span>
+    <span class="p">]</span>
+    <span class="n">remaining_zones</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">zones_by_name</span><span class="p">[</span><span class="n">zn</span><span class="p">]</span> <span class="k">for</span> <span class="n">zn</span> <span class="ow">in</span> <span class="n">zone_names</span> <span class="k">if</span> <span class="n">zn</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">handled_zones</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Insert new LOCATION / CLIMATE-DEF if not replaced in-place</span>
+    <span class="n">loc_to_insert</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">has_location</span> <span class="ow">and</span> <span class="n">new_loc_expr</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">replaced_loc</span><span class="p">:</span>
+        <span class="n">loc_to_insert</span> <span class="o">=</span> <span class="n">new_loc_expr</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">found_loc</span> <span class="ow">and</span> <span class="n">new_loc_expr</span><span class="p">:</span>
+        <span class="n">loc_to_insert</span> <span class="o">=</span> <span class="n">new_loc_expr</span>
+
+    <span class="n">clim_to_insert</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">has_epw</span> <span class="ow">and</span> <span class="n">new_clim_expr</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">replaced_clim</span><span class="p">:</span>
+        <span class="n">clim_to_insert</span> <span class="o">=</span> <span class="n">new_clim_expr</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">found_clim</span> <span class="ow">and</span> <span class="n">new_clim_expr</span><span class="p">:</span>
+        <span class="n">clim_to_insert</span> <span class="o">=</span> <span class="n">new_clim_expr</span>
+
+    <span class="c1"># Helper to find last index of an expression with a given tag</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_last_expr_idx</span><span class="p">(</span><span class="n">target_tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">processed</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'expr'</span> <span class="ow">and</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">target_tag</span><span class="p">:</span>
+                <span class="n">last</span> <span class="o">=</span> <span class="n">idx</span>
+        <span class="k">return</span> <span class="n">last</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_first_expr_idx</span><span class="p">(</span><span class="n">target_tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">processed</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'expr'</span> <span class="ow">and</span> <span class="n">get_expr_info</span><span class="p">(</span><span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">target_tag</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">idx</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">exprs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">exprs</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">insert_items</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">exprs</span><span class="p">:</span>
+            <span class="n">insert_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">))</span>
+            <span class="n">insert_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">strip</span><span class="p">()))</span>
+        <span class="k">if</span> <span class="n">anchor_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Strip trailing whitespace before appending</span>
+            <span class="k">while</span> <span class="n">processed</span> <span class="ow">and</span> <span class="n">processed</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'ws'</span><span class="p">:</span>
+                <span class="n">processed</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">processed</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">insert_items</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pos</span> <span class="o">=</span> <span class="n">anchor_idx</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">pos</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">processed</span><span class="p">)</span> <span class="ow">and</span> <span class="n">processed</span><span class="p">[</span><span class="n">pos</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'ws'</span><span class="p">:</span>
+                <span class="n">insert_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">))</span>
+            <span class="n">processed</span><span class="p">[</span><span class="n">pos</span><span class="p">:</span><span class="n">pos</span><span class="p">]</span> <span class="o">=</span> <span class="n">insert_items</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_insert_before_connections</span><span class="p">(</span><span class="n">exprs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
+        <span class="n">conn_idx</span> <span class="o">=</span> <span class="n">_first_expr_idx</span><span class="p">(</span><span class="s1">'CONNECTIONS'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">conn_idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">anchor</span> <span class="o">=</span> <span class="n">conn_idx</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">conn_idx</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">insert_items</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">exprs</span><span class="p">:</span>
+                    <span class="n">insert_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">strip</span><span class="p">()))</span>
+                    <span class="n">insert_items</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">))</span>
+                <span class="n">processed</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">insert_items</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">exprs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">exprs</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">found_doc_header</span><span class="p">:</span>
+        <span class="n">doc_hdr</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'(DOCUMENT-HEADER :TYPE BUILDING :N "</span><span class="si">{</span><span class="n">bldg_name</span><span class="si">}</span><span class="s1">" :MS 6 :CK '</span>
+            <span class="s1">'((RECENT (WINDEF . "Double Clear Air (WIN7)"))) '</span>
+            <span class="sa">f</span><span class="s1">':PARENT ICE :APP (ICE :VER </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s1">))'</span>
+        <span class="p">)</span>
+        <span class="n">processed</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'comment'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">';IDA </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s1"> Data UTF-8</span><span class="se">\n</span><span class="s1">'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'expr'</span><span class="p">,</span> <span class="n">doc_hdr</span><span class="p">),</span> <span class="p">(</span><span class="s1">'ws'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)]</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">processed</span> <span class="ow">or</span> <span class="n">processed</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'comment'</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">processed</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">';IDA'</span><span class="p">):</span>
+        <span class="n">processed</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="s1">'comment'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">';IDA </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s1"> Data UTF-8</span><span class="se">\n</span><span class="s1">'</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">loc_to_insert</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'LOCATION'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'DOCUMENT-HEADER'</span><span class="p">)</span>
+        <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="p">[</span><span class="n">loc_to_insert</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">clim_to_insert</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'CLIMATE-DEF'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'LOCATION'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'DOCUMENT-HEADER'</span><span class="p">)</span>
+        <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="p">[</span><span class="n">clim_to_insert</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">found_site</span><span class="p">:</span>
+        <span class="n">na</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">north_angle</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">north_angle</span>
+        <span class="k">if</span> <span class="n">shade_exprs</span><span class="p">:</span>
+            <span class="n">shades_body</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shade_exprs</span><span class="p">)</span>
+            <span class="n">site_str</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s1">'((SITE-OBJECT :N SITE)</span><span class="se">\n</span><span class="s1">'</span>
+                <span class="s1">' (:PAR :N SITE-AREA :V #(-100.0 -80.0 150.0 100.0))</span><span class="se">\n</span><span class="s1">'</span>
+                <span class="sa">f</span><span class="s1">' (:PAR :N ORIENTATION :V </span><span class="si">{</span><span class="n">na</span><span class="si">}</span><span class="s1">)</span><span class="se">\n</span><span class="s1">'</span>
+                <span class="sa">f</span><span class="s1">' ((AGGREGATE :N ARCDATA)</span><span class="se">\n</span><span class="si">{</span><span class="n">shades_body</span><span class="si">}</span><span class="s1">))'</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">site_str</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s1">'((SITE-OBJECT :N SITE)</span><span class="se">\n</span><span class="s1">'</span>
+                <span class="s1">' (:PAR :N SITE-AREA :V #(-100.0 -80.0 150.0 100.0))</span><span class="se">\n</span><span class="s1">'</span>
+                <span class="sa">f</span><span class="s1">' (:PAR :N ORIENTATION :V </span><span class="si">{</span><span class="n">na</span><span class="si">}</span><span class="s1">))'</span>
+            <span class="p">)</span>
+        <span class="n">_insert_before_connections</span><span class="p">([</span><span class="n">site_str</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">remaining_sections</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'CE-SECTION'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">remaining_sections</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_insert_before_connections</span><span class="p">(</span><span class="n">remaining_sections</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">remaining_zones</span><span class="p">:</span>
+        <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'CE-ZONE'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">anchor</span> <span class="o">=</span> <span class="n">_last_expr_idx</span><span class="p">(</span><span class="s1">'CE-SECTION'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">_insert_exprs_after</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">remaining_zones</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">_insert_before_connections</span><span class="p">(</span><span class="n">remaining_zones</span><span class="p">)</span>
+
+    <span class="c1"># Ensure trailing newline and footer</span>
+    <span class="k">while</span> <span class="n">processed</span> <span class="ow">and</span> <span class="n">processed</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'ws'</span><span class="p">:</span>
+        <span class="n">processed</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">+=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span>
+    <span class="n">result</span> <span class="o">+=</span> <span class="sa">f</span><span class="s1">'</span><span class="se">\n</span><span class="s1">;[end of </span><span class="si">{</span><span class="n">bldg_name</span><span class="si">}</span><span class="s1">.idm]</span><span class="se">\n</span><span class="s1">'</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+    </div>
+      
+  </div>
+</div>
+<footer class="footer">
+  <div class="container">
+    <p class="pull-right">
+      <a href="#">Back to top</a>
+      
+    </p>
+    <p>
+        &copy; Copyright 2026, Ladybug Tools.<br/>
+      Created using <a href="http://sphinx-doc.org/">Sphinx</a> 8.0.2.<br/>
+    </p>
+  </div>
+</footer>
+  </body>
+</html>
