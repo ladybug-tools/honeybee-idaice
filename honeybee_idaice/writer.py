@@ -2,6 +2,7 @@
 import os
 import math
 import pathlib
+import re
 import shutil
 import tempfile
 from typing import List, Tuple
@@ -426,10 +427,29 @@ def prepare_folder(bldg_name: str, out_folder: str) -> List[pathlib.Path]:
     return base_folder, model_folder, bldg_folder, bldg_file
 
 
+def _replace_template_version(line: str, line_index: int, ida_ice_version: str) -> str:
+    """Replace the IDA-ICE version in the header lines of a template file."""
+    if line_index == 0:
+        return re.sub(
+            r'(;IDA\s+)\S+(\s+(?:Data|Form)\s+UTF-8)',
+            lambda m: f'{m.group(1)}{ida_ice_version}{m.group(2)}',
+            line,
+            count=1
+        )
+    if line_index == 1:
+        return re.sub(
+            r'(\(ICE\s+:VER\s+)[^\s)]+(\))',
+            lambda m: f'{m.group(1)}{ida_ice_version}{m.group(2)}',
+            line,
+            count=1
+        )
+    return line
+
+
 def model_to_idm(
     model, out_folder, name=None, project_info=None, template_idm=None,
     max_int_wall_thickness=0.40, max_adjacent_sub_face_dist=0.40,
-    debug=False
+    ida_ice_version='5.2', debug=False
 ):
     """Translate a Honeybee model to an IDM file.
 
@@ -461,11 +481,19 @@ def model_to_idm(
             set this to zero (like some cases of max_int_wall_thickness),
             particularly when the adjacent interior geometries are not matching
             one another. (Default: 0.40).
+        ida_ice_version: Text string for the IDA-ICE version to be written into
+            the IDM files. Valid options include '5.0', '5.1', and '5.2'.
+            The input here can also include minor release numbers such
+            as '5.00003', '5.11001', etc. (Default: '5.2').
         debug: Set to True to not to delete the IDM folder before zipping it into a
             single file.
     """
-    # check for the presence of rooms
-    VERSION = '5.2'
+    # validate version and check for the presence of rooms
+    ida_ice_version = (
+        str(ida_ice_version).strip() if ida_ice_version is not None else '5.2'
+    )
+    if not ida_ice_version:
+        raise ValueError('ida_ice_version must be a non-empty string.')
     if not model.rooms:
         msg = 'The model must have at least have one room to translate to IDM.'
         raise ValueError(msg)
@@ -589,7 +617,7 @@ def model_to_idm(
             merged_bldg = merge_template_building_idm(
                 tpl_bldg_file=tpl_bldg_file,
                 bldg_name=bldg_name,
-                version=VERSION,
+                version=ida_ice_version,
                 climate_header=climate_header,
                 city=city,
                 has_location=bool(
@@ -617,16 +645,17 @@ def model_to_idm(
                 template_file = templates_folder.joinpath(template)
                 with target_file.open('w', encoding='utf-8') as outf, \
                         template_file.open('r', encoding='utf-8') as inf:
-                    for line in inf:
+                    for count, line in enumerate(inf):
+                        line = _replace_template_version(line, count, ida_ice_version)
                         outf.write(f'{line.rstrip()}\n')
                     outf.write(f';[end of {bldg_name}\\{template_file}]\n')
     else:
         # create building file that includes building bodies and a reference to the rooms
         with bldg_file.open('w', encoding='utf-8') as bldg:
-            header = f';IDA {VERSION} Data UTF-8\n' \
+            header = f';IDA {ida_ice_version} Data UTF-8\n' \
                 f'(DOCUMENT-HEADER :TYPE BUILDING :N "{bldg_name}" :MS 6 :CK ' \
                 '((RECENT (WINDEF . "Double Clear Air (WIN7)"))) ' \
-                f':PARENT ICE :APP (ICE :VER {VERSION}))\n'
+                f':PARENT ICE :APP (ICE :VER {ida_ice_version}))\n'
             bldg.write(header)
             bldg.write(climate_header)
 
@@ -676,7 +705,8 @@ def model_to_idm(
             target_file = bldg_folder.joinpath(template)
             with target_file.open('w', encoding='utf-8') as outf, \
                     template_file.open('r', encoding='utf-8') as inf:
-                for line in inf:
+                for count, line in enumerate(inf):
+                    line = _replace_template_version(line, count, ida_ice_version)
                     outf.write(f'{line.rstrip()}\n')
                 outf.write(f';[end of {bldg_name}\\{template_file}]\n')
 
@@ -687,7 +717,8 @@ def model_to_idm(
         room_file = bldg_folder.joinpath(f'{room_name}.idm')
         with template_room.open('r', encoding='utf-8') as inf, \
                 room_file.open('w', encoding='utf-8') as rm:
-            for line in inf:
+            for count, line in enumerate(inf):
+                line = _replace_template_version(line, count, ida_ice_version)
                 rm.write(f'{line.rstrip()}\n')
             # add zone as the group information
 

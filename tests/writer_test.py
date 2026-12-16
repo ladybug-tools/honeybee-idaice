@@ -172,3 +172,41 @@ def test_template_idm_with_epw():
     assert ':DOCUMENT-PATH "clim:chicago.prn" :SF "clim:chicago.prn"' in bldg_text
     assert '(:VAR :N TAIR :V -6.10 :AS 2)' in bldg_text or '(:VAR :N TAIR :V -6.1' in bldg_text
     assert '((CE-ZONE :N "Wände 木" :T ZONE))' in bldg_text
+
+
+@pytest.mark.parametrize('version', ['5.00001', '5.11001', '5.2', '5.3'])
+def test_ida_ice_version(version):
+    in_file = './tests/assets/single-room.hbjson'
+    out_folder = pathlib.Path('./tests/assets/temp')
+    out_folder.mkdir(parents=True, exist_ok=True)
+    model = Model.from_hbjson(in_file)
+    name = f'single-room-{version.replace(".", "_")}'
+    outf = model_to_idm(
+        model, out_folder.as_posix(), name=name,
+        ida_ice_version=version, debug=True
+    )
+    assert outf.is_file()
+
+    bldg_file = out_folder.joinpath(name, f'{name}.idm')
+    bldg_lines = bldg_file.read_text(encoding='utf-8-sig').splitlines()
+    assert bldg_lines[0] == f';IDA {version} Data UTF-8'
+    assert f'(ICE :VER {version})' in bldg_lines[1]
+
+    sub_folder = out_folder.joinpath(name, name)
+    for fname in ('plant.idm', 'ahu.idm', 'electrical system.idm', 'Wände 木.idm'):
+        lines = sub_folder.joinpath(fname).read_text(encoding='utf-8-sig').splitlines()
+        assert lines[0] == f';IDA {version} Data UTF-8', fname
+        assert f'(ICE :VER {version})' in lines[1], fname
+
+    ahu_idc_lines = sub_folder.joinpath('ahu.idc').read_text(encoding='utf-8-sig').splitlines()
+    assert ahu_idc_lines[0] == f';IDA {version} Form UTF-8'
+
+
+def test_ida_ice_version_signature():
+    import inspect
+    params = list(inspect.signature(model_to_idm).parameters.values())
+    names = [p.name for p in params]
+    assert names.index('ida_ice_version') == names.index('max_adjacent_sub_face_dist') + 1
+    assert names.index('debug') == names.index('ida_ice_version') + 1
+    assert inspect.signature(model_to_idm).parameters['ida_ice_version'].default == '5.2'
+

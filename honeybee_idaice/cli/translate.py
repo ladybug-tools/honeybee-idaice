@@ -62,6 +62,12 @@ def translate():
     type=str, default='0.4m', show_default=True
 )
 @click.option(
+    '--ida-ice-version', '-v', help='Text string for the IDA-ICE version to be '
+    'written into the IDM files. Valid options include "5.0", "5.1", and "5.2". '
+    'The input here can also include minor release numbers such '
+    'as "5.00003", "5.11001", etc.', type=str, default='5.2', show_default=True
+)
+@click.option(
     '--name', '-n', help='Deprecated option to set the name of the output file.',
     default=None, show_default=True
 )
@@ -75,7 +81,7 @@ def translate():
     type=click.File('w'), default='-', show_default=True)
 def model_to_idm_cli(
     model_file, project_info, template_idm, wall_thickness, adjacency_distance,
-    name, folder, output_file
+    ida_ice_version, name, folder, output_file
 ):
     """Translate a Honeybee Model file to an IDA-ICE IDM file.
     \b
@@ -90,7 +96,7 @@ def model_to_idm_cli(
             output_file = os.path.join(folder, name)
         model_to_idm(
             model_file, project_info, template_idm,
-            wall_thickness, adjacency_distance, output_file
+            wall_thickness, adjacency_distance, ida_ice_version, output_file
         )
     except Exception as e:
         _logger.exception('Model translation failed.\n{}'.format(e))
@@ -102,7 +108,7 @@ def model_to_idm_cli(
 def model_to_idm(
     model_file, project_info=None, template_idm=None,
     wall_thickness='0.4m', adjacency_distance='0.4m',
-    output_file=None
+    ida_ice_version='5.2', output_file=None
 ):
     """Translate a Honeybee Model file to an IDA-ICE IDM file.
 
@@ -137,6 +143,10 @@ def model_to_idm(
             ideally not be thicker than 0.5m. But it may be undesirable to set this to
             zero (like some cases of --wall-thickness), particularly when the adjacent
             interior geometries are not perfectly matching one another.
+        ida_ice_version: Text string for the IDA-ICE version to be written into
+            the IDM files. Valid options include '5.0', '5.1', and '5.2'.
+            The input here can also include minor release numbers such
+            as '5.00003', '5.11001', etc.
         output_file: Optional IDM file path to output the IDM string of the
             translation. If None, the string will be returned from this function.
     """
@@ -158,7 +168,8 @@ def model_to_idm(
             model, folder, name=name, project_info=project_info,
             template_idm=template_idm,
             max_int_wall_thickness=wall_thickness,
-            max_adjacent_sub_face_dist=adjacency_distance
+            max_adjacent_sub_face_dist=adjacency_distance,
+            ida_ice_version=ida_ice_version
         )
     else:
         if output_file is None or output_file.name == '<stdout>':  # get a temporary file
@@ -170,7 +181,8 @@ def model_to_idm(
             model, out_folder, name=out_file, project_info=project_info,
             template_idm=template_idm,
             max_int_wall_thickness=wall_thickness,
-            max_adjacent_sub_face_dist=adjacency_distance
+            max_adjacent_sub_face_dist=adjacency_distance,
+            ida_ice_version=ida_ice_version
         )
         if output_file is None or output_file.name == '<stdout>':  # load file contents
             with open(idm_file, 'rb') as of:  # IDM can only be read as binary
